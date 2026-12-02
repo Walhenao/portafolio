@@ -1,4 +1,4 @@
-# Caso BIT 2.0 — Versión técnica
+﻿# Caso BIT 2.0 — Versión técnica
 
 ## Biblioteca Integrada de Trabajo (BIT 2.0)  
 ### Plataforma SGI / Agente de Monitoreo  
@@ -41,7 +41,7 @@ analizo y optimizo el proceso SGI; luego automatico carga, transformación, segu
 
 ```text
 [Next.js 14 + TypeScript + React Query]
-        │  HTTPS / JWT + refresh (httpOnly) / SSO NEXUS / 2FA
+        │  HTTPS / JWT + refresh (httpOnly) / SSO institucional / 2FA
         ▼
 [API FastAPI  /api/v1/*  + OpenAPI]
         │
@@ -63,7 +63,7 @@ analizo y optimizo el proceso SGI; luego automatico carga, transformación, segu
 | Jobs | `TareaAsincronaService` + `BackgroundScheduler` (APScheduler) |
 | Docs | validación de upload, storage, LibreOffice headless, hash/integridad, preview cache |
 | IA | Faster-Whisper (`ctranslate2`), pipeline MITRA de transcripción/análisis |
-| Auth | JWT access/refresh, 2FA, SSO NEXUS/OIDC, rate limit, security headers, idle timeout |
+| Auth | JWT access/refresh, 2FA, SSO institucional (OIDC), rate limit, security headers, idle timeout |
 | Ops | Docker, pipelines dev/QA, auditoría de escritura |
 
 ---
@@ -209,7 +209,7 @@ Prefijo: `/api/v1`
 
 | Módulo | Ejemplos de capacidad |
 |--------|------------------------|
-| `/auth`, `/sso` | login, refresh, 2FA, NEXUS SSO |
+| `/auth`, `/sso` | login, refresh, 2FA, SSO institucional |
 | `/usuarios` | roles y gobierno de acceso |
 | `/procesos` | eje del SGI |
 | `/indicadores` + mediciones | seguimiento de desempeño |
@@ -231,7 +231,7 @@ Validación: Pydantic v2, paginación, filtros, códigos HTTP consistentes, Open
 
 - JWT corto + refresh en cookies httpOnly  
 - 2FA  
-- SSO institucional NEXUS  
+- SSO institucional  
 - rate limiting  
 - security headers middleware  
 - CORS explícito  
@@ -252,7 +252,7 @@ Validación: Pydantic v2, paginación, filtros, códigos HTTP consistentes, Open
 - **Más trazabilidad** (quién cambió qué, cuándo, con qué resultado)  
 - **Más calidad de decisión** al tener indicadores, riesgos, SAM y documentos en un solo sistema  
 
-> Dato cualitativo de diseño del módulo documental: las actualizaciones masivas buscan ahorros del orden de **80–90% del tiempo** frente a edición manual documento por documento (según análisis interno del módulo; sin exponer métricas operativas confidenciales).
+> Objetivo de diseño: reducir de forma importante el tiempo de actualizaciones masivas frente a edición manual, con control y auditoría.
 
 ---
 
@@ -299,3 +299,4 @@ Validación: Pydantic v2, paginación, filtros, códigos HTTP consistentes, Open
 ## Nota de confidencialidad
 
 Sin datos institucionales, sin credenciales, sin infraestructura interna, sin documentos reales, sin código fuente propietario.
+
